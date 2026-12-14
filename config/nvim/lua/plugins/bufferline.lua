@@ -5,19 +5,24 @@ return {
     version = '*',
     config = function()
         local bufferline = require('bufferline')
+        local c = {
+            mantle   = '#1e2030',
+            text     = '#f4f2fd',
+            red      = '#ff4064',
+        }
         bufferline.setup {
             options = {
-                mode = 'buffers ',
+                mode = 'buffers',
                 themable = true,
-                numbers = 'ordinal',
+                numbers = 'none',
                 close_command = nil,
                 right_mouse_command = nil,
                 left_mouse_command = nil,
                 middle_mouse_command = nil,
-                indicator = { style = 'underline' },
+                indicator = { style = 'none' },
                 modified_icon = ' ',
-                left_trunc_marker = ' ',
-                right_trunc_marker = ' ',
+                left_trunc_marker = '',
+                right_trunc_marker = '',
                 max_name_length = 18,
                 max_prefix_length = 18,
                 truncate_names = true,
@@ -25,28 +30,16 @@ return {
                 diagnostics = false,
                 update_in_insert = true,
                 update_on_event = true,
-                diagnostics_indicator = function(count, level, diagnostics_dict, context)
-                    return '('..count..')'
-                end,
-                offsets = {
-                    {
-                        filetype = 'neo-tree',
-                        text = 'NeoTree',
-                        text_align = 'center',
-                        highlight = 'Directory',
-                        separator = true
-                    }
-                },
                 color_icons = true,
                 show_buffer_icons = true,
                 show_buffer_close_icons = false,
                 show_close_icon = false,
-                show_tab_indicators = true,
+                show_tab_indicators = false,
                 show_duplicate_prefix = true,
                 duplicates_across_groups = true,
                 persist_buffer_sort = false,
                 move_wraps_at_ends = true,
-                separator_style = 'thin',
+                separator_style = { '|', '|' },
                 enforce_regular_tabs = false,
                 always_show_bufferline = true,
                 auto_toggle_bufferline = false,
@@ -54,6 +47,25 @@ return {
                 sort_by = 'insert_at_end',
                 pick = {
                     alphabet = 'jklhgfdsayuionmertcvbpx',
+                }
+            },
+            highlights = {
+                fill = {
+                    bg = c.mantle,
+                },
+
+                background = {
+                    bg = c.mantle,
+                    fg = c.text,
+                },
+
+                buffer_selected = {
+                    bg = c.mantle,
+                    fg = c.red,
+                    sp = c.red,
+                    underline = true,
+                    bold = true,
+                    italic = true,
                 },
             }
         }
