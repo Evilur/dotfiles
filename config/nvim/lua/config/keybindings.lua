@@ -51,8 +51,8 @@ map('n', '<leader>G', ':Gitsigns ', opts)
 map('n', '[h', ':Gitsigns prev_hunk<CR>')
 map('n', ']h', ':Gitsigns next_hunk<CR>')
 
--- Nvim Tree
-map('n', '<leader>T', ':NvimTreeToggle<CR>', opts)
+-- Neo Tree
+map('n', '<leader>T', ':Neotree<CR>', opts)
 
 -- Telescope
 map('n', '<leader>t', ':Telescope<cr>', opts)
