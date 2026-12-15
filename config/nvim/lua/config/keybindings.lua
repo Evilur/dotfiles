@@ -52,10 +52,10 @@ map('n', '[h', ':Gitsigns prev_hunk<CR>')
 map('n', ']h', ':Gitsigns next_hunk<CR>')
 
 -- Neo Tree
-map('n', '<leader>T', ':Neotree<CR>', opts)
+map('n', '<leader>t', ':Neotree<CR>', opts)
 
--- Telescope
-map('n', '<leader>t', ':Telescope<cr>', opts)
+-- Fuzzy finder
+map('n', '<leader>f', ':Telescope<cr>', opts)
 
 -- Build
 map('n', '<F5>', ':terminal make -f nvim.Makefile run<CR>i', opts)
