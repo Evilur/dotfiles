@@ -32,6 +32,8 @@ return {
                         'CursorMoved',
                         'CursorMovedI',
                         'ModeChanged',
+                        'CmdlineEnter',
+                        'CmdlineLeave'
                     },
                 }
             },
