@@ -2,6 +2,8 @@
     name = Andrew Shershunov
     email = the.evilur@gmail.com
     signingkey = 1E5CE87B7D4E3890
+[pull]
+    rebase = true
 [alias]
     st = status
     al = add :/*

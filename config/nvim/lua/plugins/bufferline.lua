@@ -70,10 +70,9 @@ return {
                 buffer_visible = {
                     bg = c.mantle,
                     fg = c.red,
-                    sp = c.red,
-                    underline = true,
-                    bold = true,
-                    italic = true,
+                    underline = false,
+                    bold = false,
+                    italic = false,
                 },
             }
         }

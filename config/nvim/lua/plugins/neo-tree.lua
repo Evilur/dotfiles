@@ -34,7 +34,7 @@ return {
             log_level = vim.log.levels.INFO,
             log_to_file = false,
             open_files_in_last_window = true,
-            open_files_do_not_replace_types = { "terminal", "Trouble", "qf", "edgy", "dashboard", "snacks_dashboard" },
+            open_files_do_not_replace_types = { 'terminal', 'Trouble', 'qf', 'edgy', 'dashboard', 'snacks_dashboard' },
             open_files_using_relative_paths = false,
             popup_border_style = '',
             resize_timer_interval = -1,
@@ -385,6 +385,20 @@ return {
                     Macro = { icon = ' ', hl = 'Macro' },
                 },
             },
+        })
+
+        vim.api.nvim_create_autocmd('User', {
+            pattern = 'PersistenceSavePre',
+            callback = function()
+                vim.cmd('Neotree close')
+            end,
+        })
+
+        vim.api.nvim_create_autocmd('User', {
+            pattern = 'PersistenceLoadPost',
+            callback = function()
+                vim.cmd('Neotree show')
+            end,
         })
     end
 }

@@ -37,7 +37,7 @@ vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufNewFile' }, {
             str = str:gsub('%s+', '')
             return str
         end
-        local filename = vim.fn.expand("%:t:r")
+        local filename = vim.fn.expand('%:t:r')
         replace('{{filename}}', filename)
         replace('{{filename_camel_case}}', to_camel_case(filename))
 
