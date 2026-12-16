@@ -4,6 +4,7 @@ opt.breakindent     = true
 opt.colorcolumn     = '80'
 opt.conceallevel    = 2
 opt.cursorline      = true
+opt.equalalways     = false
 opt.expandtab       = true
 opt.foldcolumn      = '0'
 opt.foldexpr        = 'nvim_treesitter#foldexpr()'

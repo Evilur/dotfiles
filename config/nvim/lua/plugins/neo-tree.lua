@@ -8,6 +8,7 @@ return {
     },
     lazy = false,
     config = function()
+        local NEOTREE_WIDTH = 36
         local neo_tree = require('neo-tree')
         neo_tree.setup({
             sources = {
@@ -167,7 +168,7 @@ return {
             },
             window = {
                 position = 'left',
-                width = 36,
+                width = NEOTREE_WIDTH,
                 auto_expand_width = false,
                 insert_as = 'child',
                 mapping_options = {
@@ -373,14 +374,55 @@ return {
             },
         })
 
-        vim.api.nvim_create_autocmd('FileType', {
-            pattern = 'neo-tree',
+        local function fix_neotree_layout()
+            local cur_win = vim.api.nvim_get_current_win()
+            local neotree_win = nil
+
+            -- Find the neotree window
+            for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+                if vim.api.nvim_win_get_config(win).relative == "" then
+                    local buf = vim.api.nvim_win_get_buf(win)
+                    if vim.bo[buf].filetype == "neo-tree" then
+                        neotree_win = win
+                        break
+                    end
+                end
+            end
+
+            if not neotree_win then
+                return
+            end
+
+            vim.api.nvim_set_current_win(neotree_win)
+            vim.cmd("wincmd H") -- Переместить окно на всю высоту в крайний левый край
+            vim.api.nvim_win_set_width(neotree_win, NEOTREE_WIDTH)
+
+            if vim.api.nvim_win_is_valid(cur_win) and cur_win ~= neotree_win then
+                vim.api.nvim_set_current_win(cur_win)
+            end
+
+            pcall(function()
+                require("neo-tree.sources.manager").refresh("filesystem")
+            end)
+        end
+
+        local group = vim.api.nvim_create_augroup('NeoTreeResize', { clear = true })
+
+        vim.api.nvim_create_autocmd('WinResized', {
+            group = group,
             callback = function()
-                vim.opt_local.winfixwidth = true
-                vim.opt_local.winfixbuf = true
+                for _, win in ipairs(vim.v.event.windows) do
+                    local buf = vim.api.nvim_win_get_buf(win)
+                    if vim.bo[buf].filetype == 'neo-tree' then
+                        require('neo-tree.sources.manager').refresh('filesystem')
+                        break
+                    end
+                end
             end,
         })
+
         vim.api.nvim_create_autocmd('DirChanged', {
+            group = group,
             callback = function()
                 vim.cmd('only')
                 vim.cmd('Neotree show')
@@ -392,6 +434,13 @@ return {
                         pcall(vim.api.nvim_buf_delete, buf, { force = true })
                     end
                 end
+            end,
+        })
+
+        vim.api.nvim_create_autocmd({ 'WinNew', 'WinClosed' }, {
+            group = group,
+            callback = function()
+                vim.schedule(fix_neotree_layout)
             end,
         })
     end
