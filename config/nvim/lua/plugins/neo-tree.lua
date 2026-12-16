@@ -35,14 +35,14 @@ return {
             log_level = vim.log.levels.INFO,
             log_to_file = false,
             open_files_in_last_window = true,
-            open_files_do_not_replace_types = { 'terminal', 'Trouble', 'qf', 'edgy', 'dashboard', 'snacks_dashboard' },
+            open_files_do_not_replace_types = { 'dashboard' },
             open_files_using_relative_paths = false,
             popup_border_style = '',
             resize_timer_interval = -1,
             sort_case_insensitive = false,
             sort_function = nil,
             use_popups_for_input = true,
-            use_default_mappings = true,
+            use_default_mappings = false,
             trash = { command = nil },
             source_selector = {
                 winbar = true,
@@ -334,18 +334,6 @@ return {
                 window = {
                     mappings = {
                         ['l'] = 'toggle_node',
-                        ['A'] = 'noop',
-                        ['d'] = 'noop',
-                        ['y'] = 'noop',
-                        ['x'] = 'noop',
-                        ['p'] = 'noop',
-                        ['c'] = 'noop',
-                        ['m'] = 'noop',
-                        ['a'] = 'noop',
-                        ['T'] = 'noop',
-                        ['u'] = 'noop',
-                        ['U'] = 'noop',
-                        ['<C-r>'] = 'noop',
                     },
                 },
                 kinds = {
@@ -390,6 +378,20 @@ return {
             callback = function()
                 vim.opt_local.winfixwidth = true
                 vim.opt_local.winfixbuf = true
+            end,
+        })
+        vim.api.nvim_create_autocmd('DirChanged', {
+            callback = function()
+                vim.cmd('only')
+                vim.cmd('Neotree show')
+                vim.cmd('Neotree focus')
+                vim.cmd('Neotree current')
+                local neotree_buf = vim.api.nvim_get_current_buf()
+                for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+                    if buf ~= neotree_buf and vim.api.nvim_buf_is_valid(buf) then
+                        pcall(vim.api.nvim_buf_delete, buf, { force = true })
+                    end
+                end
             end,
         })
     end

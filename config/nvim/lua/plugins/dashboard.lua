@@ -30,13 +30,19 @@ return {
                         key = 'n'
                     },
                     {
-                        action = 'Telescope oldfiles',
+                        action = 'OpenRecent file',
                         desc = ' Recently opened files',
                         icon = ' ',
                         key = 'r'
                     },
                     {
-                        action = function() require('persistence').select() end,
+                        action = 'Yazi',
+                        desc = ' Open file or directory',
+                        icon = ' ',
+                        key = 'o'
+                    },
+                    {
+                        action = 'OpenRecent dir',
                         desc = ' Latest projects',
                         icon = ' ',
                         key = 'p'
