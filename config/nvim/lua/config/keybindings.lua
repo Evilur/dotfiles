@@ -13,8 +13,8 @@ map('n', '<leader>q', ':q<CR>', opts)
 map('n', '<leader>x', ':Bdelete<CR>', opts)
 map('n', '<leader>j', ':BufferLineCyclePrev<CR>', opts)
 map('n', '<leader>k', ':BufferLineCycleNext<CR>', opts)
-map("n", "<leader>,", ":BufferLineMovePrev<CR>")
-map("n", "<leader>.", ":BufferLineMoveNext<CR>")
+map('n', '<leader>,', ':BufferLineMovePrev<CR>')
+map('n', '<leader>.', ':BufferLineMoveNext<CR>')
 map('n', '<leader>1', ':BufferLineGoToBuffer 1<CR>', opts)
 map('n', '<leader>2', ':BufferLineGoToBuffer 2<CR>', opts)
 map('n', '<leader>3', ':BufferLineGoToBuffer 3<CR>', opts)
@@ -52,7 +52,7 @@ map('n', '[h', ':Gitsigns prev_hunk<CR>')
 map('n', ']h', ':Gitsigns next_hunk<CR>')
 
 -- Neo Tree
-map('n', '<leader>t', ':Neotree<CR>', opts)
+map('n', '<leader>t', ':Neotree toggle<CR>', opts)
 
 -- Fuzzy finder
 map('n', '<leader>f', ':Telescope<cr>', opts)

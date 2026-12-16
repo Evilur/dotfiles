@@ -8,7 +8,8 @@ return {
     },
     lazy = false,
     config = function()
-        require('neo-tree').setup({
+        local neo_tree = require('neo-tree')
+        neo_tree.setup({
             sources = {
                 'filesystem',
                 'buffers',
@@ -174,7 +175,7 @@ return {
                     nowait = true,
                 },
                 mappings = {
-                    ['<C-s>'] = {
+                    ['v'] = {
                         'quick_jump',
                         config = {
                             on_jump = 'open_or_toggle',
@@ -196,8 +197,6 @@ return {
                         }
                     },
                     ['<C-f>'] = 'focus_preview',
-                    ['s'] = 'open_split',
-                    ['v'] = 'open_vsplit',
                     ['z'] = 'expand_all_subnodes',
                     ['Z'] = 'close_all_subnodes',
                     ['R'] = 'refresh',
@@ -214,7 +213,6 @@ return {
                     ['<C-r>'] = 'clear_clipboard',
                     ['c'] = 'copy',
                     ['m'] = 'move',
-                    ['q'] = 'close_window',
                     ['?'] = 'show_help',
                     ['<'] = 'prev_source',
                     ['>'] = 'next_source',
@@ -385,6 +383,14 @@ return {
                     Macro = { icon = ' ', hl = 'Macro' },
                 },
             },
+        })
+
+        vim.api.nvim_create_autocmd('FileType', {
+            pattern = 'neo-tree',
+            callback = function()
+                vim.opt_local.winfixwidth = true
+                vim.opt_local.winfixbuf = true
+            end,
         })
     end
 }
