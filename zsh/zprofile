@@ -18,6 +18,7 @@ export AS='as'
 
 # Flags
 export CFLAGS='-O2 -g0 -flto -funroll-loops'
+export CLANGD_FLAGS='--query-driver=/usr/bin/g++*'
 export CXXFLAGS=$CFLAGS
 
 # Primary colors
