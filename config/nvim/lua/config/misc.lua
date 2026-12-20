@@ -1,6 +1,8 @@
 -- Clear the document before saving --
+local group = vim.api.nvim_create_augroup('Misc', { clear = true })
+
 vim.api.nvim_create_autocmd('BufWritePre', {
-    pattern = '*',
+    group = group,
     callback = function()
         -- Save cursor position
         local pos = vim.api.nvim_win_get_cursor(0)

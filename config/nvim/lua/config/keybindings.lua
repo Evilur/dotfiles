@@ -31,7 +31,6 @@ map('n', '<leader>bck', ':BufferLineCloseRight<CR>', opts)
 map('n', '<leader>bca', ':BufferLineCloseOthers<CR>', opts)
 
 -- Splits
-map('n', 's', '<C-w>', opts);
 map('n', '<C-j>', '<C-w>j', opts)
 map('n', '<C-k>', '<C-w>k', opts)
 map('n', '<C-h>', '<C-w>h', opts)
@@ -62,9 +61,9 @@ map('n', '<leader>t', ':Neotree toggle<CR>', opts)
 map('n', '<leader>f', ':Telescope<cr>', opts)
 
 -- Build
-map('n', '<F5>', ':terminal make -f nvim.Makefile run<CR>i', opts)
-map('n', '<F6>', ':terminal make -f nvim.Makefile debug<CR>i', opts)
-map('n', '<F7>', ':terminal make -f nvim.Makefile clean<CR>i', opts)
+map('n', '<F5>', ':Terminal make -f nvim.Makefile run<CR>i', opts)
+map('n', '<F6>', ':Terminal make -f nvim.Makefile debug<CR>i', opts)
+map('n', '<F7>', ':Terminal make -f nvim.Makefile clean<CR>i', opts)
 
 -- Lsp
 local lsp_buf = vim.lsp.buf

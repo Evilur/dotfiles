@@ -1,3 +1,5 @@
+local group = vim.api.nvim_create_augroup('SmartTerminal', { clear = true })
+
 -- Smart terminal opener --
 local function smart_terminal(args)
     local cmd_args = (args and args ~= '') and (' ' .. args) or ''
@@ -14,16 +16,15 @@ local function smart_terminal(args)
     end
 end
 
-vim.api.nvim_create_user_command('SmartTerm', function(opts)
+vim.api.nvim_create_user_command('Terminal', function(opts)
     smart_terminal(opts.args)
 end, { nargs = '*' })
 
 local abbreviations = { 'te', 'ter', 'term', 'termi', 'termin', 'termina', 'terminal' }
-
 for _, abbr in ipairs(abbreviations) do
     vim.keymap.set('ca', abbr, function()
         if vim.fn.getcmdtype() == ':' and vim.fn.getcmdline():match('^%s*' .. abbr .. '$') then
-            return 'SmartTerm'
+            return 'Terminal'
         end
         return abbr
     end, { expr = true })
